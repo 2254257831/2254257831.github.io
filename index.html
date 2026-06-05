@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="title" content="SCANA: Success-Conditioned Action Noise Augmentation">
+  <meta name="description" content="Project page for SCANA, an observation-preserving action-label noise augmentation method for single-arm digital-twin robot learning.">
+  <meta name="keywords" content="SCANA, action-label noise, digital twin, robot learning, VLA, imitation learning, single-arm manipulation">
+  <meta name="author" content="Qu Yuanjin">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SCANA Project">
+  <meta property="og:title" content="SCANA: Success-Conditioned Action Noise Augmentation">
+  <meta property="og:description" content="Observation-preserving, real-calibrated action-label augmentation for single-arm digital-twin robot data.">
+  <meta property="og:url" content="https://2254257831.github.io/">
+  <meta property="og:image" content="https://2254257831.github.io/assets/img/scana-figure-contact-sheet.png">
+  <meta property="og:image:alt" content="SCANA result figures">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SCANA: Success-Conditioned Action Noise Augmentation">
+  <meta name="twitter:description" content="Observation-preserving, real-calibrated action-label augmentation for single-arm digital-twin robot data.">
+  <meta name="twitter:image" content="https://2254257831.github.io/assets/img/scana-figure-contact-sheet.png">
+  <meta name="theme-color" content="#0f766e">
+  <title>SCANA: Success-Conditioned Action Noise Augmentation</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "SCANA: Success-Conditioned Action Noise Augmentation for Single-Arm Digital-Twin Robot Learning",
+    "description": "SCANA augments successful digital-twin action chunks by sampling small, constrained, real-calibrated action residuals while keeping the current observation and language instruction fixed.",
+    "author": [
+      {"@type": "Person", "name": "Qu Yuanjin"}
+    ],
+    "datePublished": "2026",
+    "url": "https://2254257831.github.io/",
+    "codeRepository": "https://github.com/2254257831/scana-action-noise-single-arm",
+    "keywords": ["robot learning", "digital twin", "action-label augmentation", "VLA", "imitation learning"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <button class="scroll-top" onclick="scrollToTop()" aria-label="Scroll to top">↑</button>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="paper-badge">Manuscript in preparation · 2026</div>
+      <h1 class="title">SCANA: Success-Conditioned Action Noise Augmentation</h1>
+      <p class="subtitle">
+        Observation-preserving, real-calibrated action-label augmentation for single-arm digital-twin robot learning.
+      </p>
+      <p class="authors">Qu Yuanjin</p>
+      <p class="affiliation">Embodied AI Lab</p>
+      <div class="button-row" aria-label="Project links">
+        <a class="button primary" href="https://github.com/2254257831/scana-action-noise-single-arm" target="_blank" rel="noopener">Code</a>
+        <span class="button disabled" aria-disabled="true">Paper coming soon</span>
+        <a class="button secondary" href="#BibTeX">Citation</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section teaser">
+      <div class="container">
+        <figure class="figure-frame">
+          <img src="assets/img/scana-overview.svg" alt="SCANA method overview">
+          <figcaption>
+            SCANA keeps the image observation and language instruction unchanged, perturbs only successful digital-twin action chunks, and projects sampled residuals back into a feasible local action-label neighborhood.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section light" id="abstract">
+      <div class="narrow">
+        <h2 class="section-title">Abstract</h2>
+        <p class="lead">
+          Digital-twin robot data provide scalable successful demonstrations, but their action labels often remain narrower and smoother than labels collected from real robot execution. SCANA studies this mismatch at the action-label level. Instead of perturbing images or reconstructing the state trajectory after every action perturbation, SCANA keeps the current observation and language command fixed and expands each successful digital-twin action chunk into a local distribution around the success manifold. A conditional generator learns residual execution styles from real successful trajectories, including small motor bias, response delay, joint jitter, and gripper deviation, and a projection module enforces amplitude, action-range, and temporal-smoothness constraints before the augmented labels are used for downstream VLA fine-tuning. The current public code release contains the offline data preparation, residual-generator training, label-space metrics, projection ablations, and manuscript figure scripts. Closed-loop robot deployment and full VLA/GR00T fine-tuning numbers should be replaced by validated measurements before submission.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="contributions">
+      <div class="container">
+        <h2 class="section-title">Key Contributions</h2>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-index">1</span>
+            <h3>Observation-preserving label noise</h3>
+            <p>SCANA augments only successful digital-twin action chunks while keeping the paired image and language instruction fixed, turning a single ideal label into a local label distribution.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">2</span>
+            <h3>Real-calibrated residual generator</h3>
+            <p>A conditional neural generator models action residuals from successful real trajectories rather than relying on hand-crafted Gaussian noise.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">3</span>
+            <h3>Constraint-preserving augmentation</h3>
+            <p>Projection constraints preserve feasible action ranges, bounded residual magnitudes, and temporal smoothness before augmented chunks enter the training pool.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="method">
+      <div class="container">
+        <h2 class="section-title">Method</h2>
+        <div class="method-grid">
+          <article class="method-step">
+            <span class="step-index">1</span>
+            <h3>Collect successful DT chunks</h3>
+            <p>Successful virtual trajectories are split into fixed-length action chunks with task-phase and gripper-state conditions.</p>
+          </article>
+          <article class="method-step">
+            <span class="step-index">2</span>
+            <h3>Calibrate real residuals</h3>
+            <p>Real successful chunks are paired with nearby digital-twin chunks to estimate local execution residual targets.</p>
+          </article>
+          <article class="method-step">
+            <span class="step-index">3</span>
+            <h3>Sample constrained noise</h3>
+            <p>The generator samples candidate residuals, and projection removes infeasible amplitude, range, and smoothness violations.</p>
+          </article>
+          <article class="method-step">
+            <span class="step-index">4</span>
+            <h3>Train with expanded labels</h3>
+            <p>The augmented labels broaden the supervised action distribution without changing the observation or rebuilding the perturbed rollout.</p>
+          </article>
+        </div>
+        <div class="method-equation">
+          Input: (I_t, L) -> A_dt<br>
+          SCANA label: (I_t, L) -> A_dt + Delta A, where Delta A = G_phi(A_dt, c_t, z)
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="container">
+        <h2 class="section-title">Offline Evidence and Figure Assets</h2>
+        <div class="results-grid">
+          <figure class="figure-frame">
+            <img src="assets/img/fig-data-flow.png" alt="Episode-level data split and chunk flow">
+            <figcaption>
+              Episode-level split and chunk construction used to avoid frame leakage between training and evaluation partitions.
+            </figcaption>
+          </figure>
+          <figure class="figure-frame">
+            <img src="assets/img/fig-offline-label-space.png" alt="Offline label-space alignment results">
+            <figcaption>
+              Offline label-space metrics compare clean digital-twin labels, manual Gaussian noise, real-statistic noise, and SCANA generator residuals.
+            </figcaption>
+          </figure>
+          <figure class="figure-frame">
+            <img src="assets/img/fig-projection-ablation.png" alt="Projection ablation results">
+            <figcaption>
+              Projection ablations isolate the effect of amplitude clipping, action-range projection, temporal smoothing, and full projection.
+            </figcaption>
+          </figure>
+          <figure class="figure-frame">
+            <img src="assets/img/fig-generalization-placeholder.png" alt="Cross-task generalization placeholder">
+            <figcaption>
+              <span class="tag placeholder">Placeholder</span>
+              Cross-task and closed-loop curves define the intended validation protocol and must be replaced by measured robot or VLA results.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="status">
+      <div class="container">
+        <h2 class="section-title">Release Status</h2>
+        <div class="status-grid">
+          <article class="status-card">
+            <h3>Available now</h3>
+            <p>Offline SCANA pipeline, conditional noise-generator code, projection ablation, example CSV schemas, and figure-generation scripts.</p>
+          </article>
+          <article class="status-card">
+            <h3>Not distributed</h3>
+            <p>Raw robot datasets, private digital-twin assets, Word manuscripts, EndNote libraries, checkpoints, and large generated outputs.</p>
+          </article>
+          <article class="status-card">
+            <h3>Needs validation</h3>
+            <p>Full VLA/GR00T fine-tuning, real-robot closed-loop success rates, confidence intervals, and cross-task deployment statistics.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="files">
+      <div class="container">
+        <h2 class="section-title">Code Package</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Location</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Core package</td>
+                <td><code>src/scana_experiments/</code></td>
+                <td>Chunk construction, LeRobot parquet loading, metrics, constraints, experiments, and models.</td>
+              </tr>
+              <tr>
+                <td>Experiment scripts</td>
+                <td><code>scripts/</code></td>
+                <td>Main pipeline, projection ablation, minimal generator demo, and manuscript figure builders.</td>
+              </tr>
+              <tr>
+                <td>Configuration</td>
+                <td><code>configs/scana_single_arm.json</code></td>
+                <td>Single-arm action dimension, chunk size, generator hyperparameters, split rules, and output paths.</td>
+              </tr>
+              <tr>
+                <td>Example outputs</td>
+                <td><code>examples/outputs/</code></td>
+                <td>Small CSV files for plotting and schema verification; not a replacement for final measured experiments.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="BibTeX">
+      <div class="container">
+        <h2 class="section-title">BibTeX</h2>
+        <div class="bibtex-block">
+          <div class="bibtex-header">
+            <strong>Manuscript citation placeholder</strong>
+            <button class="copy-button" id="copy-bibtex" onclick="copyBibtex()">Copy</button>
+          </div>
+          <pre><code id="bibtex-code">@misc{qu2026scana,
+  title  = {SCANA: Success-Conditioned Action Noise Augmentation for Single-Arm Digital-Twin Robot Learning},
+  author = {Qu, Yuanjin},
+  year   = {2026},
+  note   = {Manuscript in preparation},
+  url    = {https://2254257831.github.io/}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Project page for SCANA. Template structure follows the academic project-page convention used by DOGS and Nerfies-style pages, with project-specific text and assets.
+    </div>
+  </footer>
+</body>
+</html>

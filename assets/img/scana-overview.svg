@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" role="img" aria-labelledby="title desc">
+  <title id="title">SCANA method overview</title>
+  <desc id="desc">Observation-preserving action-label noise augmentation for digital-twin successful robot trajectories.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="0.55" stop-color="#edf6f2"/>
+      <stop offset="1" stop-color="#f7efe6"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f8f72"/>
+      <stop offset="1" stop-color="#0f4c3a"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1440" height="760" fill="url(#bg)"/>
+  <g opacity="0.28">
+    <path d="M180 690 C420 590 490 700 710 610 S1120 560 1300 640" fill="none" stroke="#0f766e" stroke-width="34" stroke-linecap="round"/>
+    <path d="M-30 120 C240 10 390 150 650 92 S1040 20 1450 112" fill="none" stroke="#d97706" stroke-width="28" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="92" y="104" width="292" height="178" rx="8" fill="#ffffff" stroke="#d8dee9"/>
+    <text x="122" y="146" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Digital-twin success chunks</text>
+    <text x="122" y="184" font-family="Inter, Arial, sans-serif" font-size="16" fill="#475569">Action sequence A_dt</text>
+    <text x="122" y="214" font-family="Inter, Arial, sans-serif" font-size="16" fill="#475569">Observation and instruction fixed</text>
+    <rect x="122" y="238" width="228" height="18" rx="4" fill="#e2e8f0"/>
+    <rect x="122" y="238" width="166" height="18" rx="4" fill="#94a3b8"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="474" y="104" width="292" height="178" rx="8" fill="#ffffff" stroke="#d8dee9"/>
+    <text x="504" y="146" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Real-calibrated generator</text>
+    <text x="504" y="184" font-family="Inter, Arial, sans-serif" font-size="16" fill="#475569">G_phi(A_dt, c, z)</text>
+    <text x="504" y="214" font-family="Inter, Arial, sans-serif" font-size="16" fill="#475569">Learns local execution residuals</text>
+    <circle cx="548" cy="250" r="16" fill="#bfdbfe"/>
+    <circle cx="604" cy="250" r="16" fill="#93c5fd"/>
+    <circle cx="660" cy="250" r="16" fill="#60a5fa"/>
+    <rect x="700" y="241" width="26" height="18" rx="4" fill="#1e3a8a"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="856" y="104" width="292" height="178" rx="8" fill="#ffffff" stroke="#d8dee9"/>
+    <text x="886" y="146" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Constraint projection</text>
+    <text x="886" y="184" font-family="Inter, Arial, sans-serif" font-size="16" fill="#475569">Bounded amplitude</text>
+    <text x="886" y="214" font-family="Inter, Arial, sans-serif" font-size="16" fill="#475569">Action range and temporal smoothness</text>
+    <path d="M902 253 C935 228 964 270 996 246 S1052 238 1088 255" fill="none" stroke="url(#green)" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1160" y="104" width="260" height="178" rx="8" fill="#ffffff" stroke="#d8dee9"/>
+    <text x="1190" y="146" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Augmented labels</text>
+    <text x="1190" y="184" font-family="Inter, Arial, sans-serif" font-size="16" fill="#475569">A_dt + Delta A</text>
+    <text x="1190" y="214" font-family="Inter, Arial, sans-serif" font-size="16" fill="#475569">Local success manifold support</text>
+    <rect x="1190" y="238" width="180" height="18" rx="4" fill="#dcfce7"/>
+    <rect x="1190" y="238" width="132" height="18" rx="4" fill="#16a34a"/>
+  </g>
+  <path d="M392 193 H452" stroke="#475569" stroke-width="4" marker-end="url(#arrow)" fill="none"/>
+  <path d="M774 193 H834" stroke="#475569" stroke-width="4" marker-end="url(#arrow)" fill="none"/>
+  <path d="M1156 193 H1134" stroke="#475569" stroke-width="0" fill="none"/>
+  <path d="M1150 193 H1192" stroke="#475569" stroke-width="4" marker-end="url(#arrow)" fill="none"/>
+  <g filter="url(#shadow)">
+    <rect x="180" y="404" width="1080" height="188" rx="8" fill="#111827"/>
+    <text x="228" y="462" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="800" fill="#ffffff">Observation-preserving label augmentation</text>
+    <text x="228" y="506" font-family="Inter, Arial, sans-serif" font-size="18" fill="#cbd5e1">The visual observation and language command are kept fixed. Only the successful digital-twin action chunk is perturbed.</text>
+    <text x="228" y="548" font-family="Inter, Arial, sans-serif" font-size="18" fill="#cbd5e1">Noise is sampled from a real-success residual model and projected back into feasible action-label space.</text>
+    <rect x="934" y="447" width="186" height="42" rx="8" fill="url(#blue)"/>
+    <text x="969" y="474" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">A_tilde = A_dt + dA</text>
+    <rect x="934" y="514" width="186" height="42" rx="8" fill="url(#green)"/>
+    <text x="976" y="541" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">VLA fine-tuning</text>
+  </g>
+</svg>
